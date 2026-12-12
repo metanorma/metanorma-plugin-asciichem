@@ -5,7 +5,7 @@ source 'https://rubygems.org'
 gemspec
 
 group :development do
-  gem 'metanorma-standoc', '~> 3.5.42'
+  gem 'metanorma', '~> 3.0.1'
   gem 'rake', '~> 13.2'
   gem 'rspec', '~> 3.13'
   gem 'rubocop', '~> 1.66'
