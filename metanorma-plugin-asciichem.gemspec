@@ -38,5 +38,5 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'asciichem', '~> 1.1', '>= 1.1.0'
   # moxml 0.6 removed the Opal surface (lutaml/moxml#516); owner
   # call to forward-pin the 0.6 series.
-  spec.add_dependency 'moxml', '~> 0.6.1'
+  spec.add_dependency 'moxml', '~> 0.6.55'
 end
