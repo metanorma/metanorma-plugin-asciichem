@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.10] - 2026-12-17
+
+### Changed
+- moxml floor raised to `~> 0.6.55` (the 0.6 series removed the Opal
+  surface — lutaml/moxml#516).
+
 ## [0.1.9] - 2026-11-15
 
 ### Changed
