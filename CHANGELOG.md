@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.11] - 2026-12-18
+
+### Changed
+- asciichem floor raised to `~> 1.2`, `>= 1.2.20.6`, moxml floor to
+  `~> 0.6.57`.
+
 ## [0.1.10] - 2026-12-17
 
 ### Changed
