@@ -11,27 +11,30 @@ require 'rbconfig'
 # Ractor, later examples in it can fail on lazy class-level state, so the
 # suite process never creates one.
 RSpec.describe 'Ractor conformance' do
+  # The main-Ractor warm-up, run before any worker spawns. The Ractor
+  # contract publishes the plugin's AsciiChem state through
+  # publish_ractor_state!. Ruby 3.3 cannot autoload from a non-main Ractor,
+  # so the plugin's autoloads and the parser's lazy loads (Reaction/Bond
+  # etc.) are warmed here too.
+  def warm_up_script
+    <<~RUBY
+      Metanorma::Plugin::Asciichem.publish_ractor_state!
+      Metanorma::Plugin::Asciichem::Renderer
+      Metanorma::Plugin::Asciichem::Citations
+      AsciiChem::Model::Formula
+      AsciiChem::Model::Molecule
+      AsciiChem.parse('2H_2 + O_2 -> 2H_2O')
+      AsciiChem.parse(%q{CC(=O)OC1=CC=CC=C1C(=O)O @name("aspirin") @cite("pubchem")})
+      Metanorma::Plugin::Asciichem::Renderer.mathml(
+        Metanorma::Plugin::Asciichem::Renderer.parse('2H_2 + O_2 -> 2H_2O'))
+    RUBY
+  end
+
   # Runs the block inside Ractor.new in a fresh process and returns its
   # printed result. Ractor#take became Ractor#value in Ruby 4.0.
   def in_child_ractor(args, body)
-    script = +"require \"asciidoctor\"\n"
-    script << "require \"metanorma-plugin-asciichem\"\n"
-    # The Ractor contract: the plugin publishes its AsciiChem state in the
-    # main Ractor, before any worker spawns.
-    script << "Metanorma::Plugin::Asciichem.publish_ractor_state!\n"
-    # Ruby 3.3 cannot autoload from a non-main Ractor: warm the autoloads
-    # in the main Ractor first (the parser lazily loads Reaction/Bond etc.
-    # on the first parse of each shapes).
-    script << "Metanorma::Plugin::Asciichem::Renderer\n"
-    script << "Metanorma::Plugin::Asciichem::Citations\n"
-    script << "AsciiChem::Model::Formula\n"
-    script << "AsciiChem::Model::Molecule\n"
-    script << "AsciiChem.parse('2H_2 + O_2 -> 2H_2O')\n"
-    script << "AsciiChem.parse(%q{CC(=O)OC1=CC=CC=C1C(=O)O " \
-              "@name(\"aspirin\") @cite(\"pubchem\")})\n"
-    script << "Metanorma::Plugin::Asciichem::Renderer.mathml(" \
-              "Metanorma::Plugin::Asciichem::Renderer.parse(" \
-              "'2H_2 + O_2 -> 2H_2O'))\n"
+    script = +"require 'asciidoctor'\nrequire 'metanorma-plugin-asciichem'\n"
+    script << warm_up_script
     script << "ractor = Ractor.new(#{args.inspect}) { |*a| #{body} }\n"
     script << "print(RUBY_VERSION.start_with?('3.') ? ractor.take : ractor.value)\n"
 
