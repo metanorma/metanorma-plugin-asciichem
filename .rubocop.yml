@@ -24,3 +24,11 @@ Metrics/BlockLength:
 Naming/FileName:
   Exclude:
     - "lib/metanorma-plugin-asciichem.rb"
+
+# The Ractor contract entry point (metanorma-plugin-asciichem#25, the
+# rhoella/gb-agencies/isoics family convention): an asserting action that
+# reports success, not a predicate.
+Naming/PredicateMethod:
+  AllowedMethods:
+    - call
+    - publish_ractor_state!

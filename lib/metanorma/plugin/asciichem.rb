@@ -23,6 +23,29 @@ module Metanorma
       autoload :Citations, 'metanorma/plugin/asciichem/citations'
       autoload :Extension, 'metanorma/plugin/asciichem/extension'
       autoload :Renderer, 'metanorma/plugin/asciichem/renderer'
+
+      # Ractor contract (metanorma-plugin-asciichem#25): metanorma
+      # compiles documents in non-main Ractors. The plugin's own state
+      # is read-only (frozen literals). AsciiChem's PARG engine
+      # publishes its native grammar handle through AsciiChem::Global
+      # on the first parse in the main Ractor, and non-main Ractors can
+      # only parse after that. Idempotent; must run in the main Ractor
+      # (after load, before workers spawn).
+      def self.publish_ractor_state!
+        unless Ractor.current == Ractor.main
+          raise Ractor::IsolationError,
+                'Metanorma::Plugin::Asciichem.publish_ractor_state! must ' \
+                'run in the main Ractor'
+        end
+
+        AsciiChem.parse('H_2O')
+        unless Ractor.shareable?(AsciiChem::Global[:parg_handle])
+          raise Ractor::IsolationError,
+                'the AsciiChem grammar handle is not Ractor-shareable'
+        end
+
+        true
+      end
     end
   end
 end
