@@ -19,6 +19,19 @@ RSpec.describe 'Ractor conformance' do
     # The Ractor contract: the plugin publishes its AsciiChem state in the
     # main Ractor, before any worker spawns.
     script << "Metanorma::Plugin::Asciichem.publish_ractor_state!\n"
+    # Ruby 3.3 cannot autoload from a non-main Ractor: warm the autoloads
+    # in the main Ractor first (the parser lazily loads Reaction/Bond etc.
+    # on the first parse of each shapes).
+    script << "Metanorma::Plugin::Asciichem::Renderer\n"
+    script << "Metanorma::Plugin::Asciichem::Citations\n"
+    script << "AsciiChem::Model::Formula\n"
+    script << "AsciiChem::Model::Molecule\n"
+    script << "AsciiChem.parse('2H_2 + O_2 -> 2H_2O')\n"
+    script << "AsciiChem.parse(%q{CC(=O)OC1=CC=CC=C1C(=O)O " \
+              "@name(\"aspirin\") @cite(\"pubchem\")})\n"
+    script << "Metanorma::Plugin::Asciichem::Renderer.mathml(" \
+              "Metanorma::Plugin::Asciichem::Renderer.parse(" \
+              "'2H_2 + O_2 -> 2H_2O'))\n"
     script << "ractor = Ractor.new(#{args.inspect}) { |*a| #{body} }\n"
     script << "print(RUBY_VERSION.start_with?('3.') ? ractor.take : ractor.value)\n"
 
