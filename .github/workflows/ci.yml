@@ -6,12 +6,17 @@ on:
     branches: [main]
 
 jobs:
+  # 4.0 and 4.1 are new legs (#27) and stay informational until each has
+  # a green run on the stack the plugin compiles through; 4.1 also waits
+  # on parsanol's and lutaml's 4.1 native builds (asciichem-ruby#302)
+  # and on ruby/setup-ruby listing 4.1.0.
   test:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ruby == '4.0' || matrix.ruby == '4.1' }}
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.3", "3.4"]
+        ruby: ["3.3", "3.4", "4.0", "4.1"]
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
