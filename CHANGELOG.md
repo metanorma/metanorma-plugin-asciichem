@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.13] - 2026-12-26
+
+### Changed
+- Ruby 4.0 and 4.1 CI legs are required: both pass on 4.1.0 final with
+  metanorma 3.6.16 (the `Ractor.main?` fix) and lutaml 0.12.48.
+
 ## [0.1.12] - 2026-12-26
 
 ### Changed
