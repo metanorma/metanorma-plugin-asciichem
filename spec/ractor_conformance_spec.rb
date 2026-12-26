@@ -35,7 +35,7 @@ RSpec.describe 'Ractor conformance' do
   # The child does not load spec_helper, so it carries its own copy of
   # the Ruby 3.3 Ractor.main? supply (spec_helper has the reason).
   def in_child_ractor(args, body)
-    script = +"unless Ractor.respond_to?(:main?); Ractor.define_singleton_method(:main?) { Ractor.current == Ractor.main }; end\n"
+    script = +"class << Ractor; def main?; Ractor.current == Ractor.main; end; end unless Ractor.respond_to?(:main?)\n"
     script << "require 'asciidoctor'\nrequire 'metanorma-plugin-asciichem'\n"
     script << warm_up_script
     script << "ractor = Ractor.new(#{args.inspect}) { |*a| #{body} }\n"

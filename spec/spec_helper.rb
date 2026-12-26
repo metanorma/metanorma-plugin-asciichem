@@ -6,7 +6,11 @@
 # stdlib has no such method, so it supplies the predicate there. Drop
 # this once the metanorma floor is >= 3.6.16.
 unless Ractor.respond_to?(:main?)
-  Ractor.define_singleton_method(:main?) { Ractor.current == Ractor.main }
+  class << Ractor
+    def main?
+      Ractor.current == Ractor.main
+    end
+  end
 end
 
 require 'asciidoctor'
