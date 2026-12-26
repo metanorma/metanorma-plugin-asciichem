@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.12] - 2026-12-26
+
+### Changed
+- Ruby 4.0 and 4.1 join the CI matrix as informational legs (#27, #28);
+  both pass on 4.1.0 final. The suite supplies `Ractor.main?` on Ruby 3.3
+  for the metanorma 3.6.15 load (metanorma/metanorma#2032; drop it once the
+  metanorma floor is >= 3.6.16).
+
 ## [0.1.11] - 2026-12-18
 
 ### Changed
