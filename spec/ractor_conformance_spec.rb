@@ -32,8 +32,11 @@ RSpec.describe 'Ractor conformance' do
 
   # Runs the block inside Ractor.new in a fresh process and returns its
   # printed result. Ractor#take became Ractor#value in Ruby 4.0.
+  # The child does not load spec_helper, so it carries its own copy of
+  # the Ruby 3.3 Ractor.main? supply (spec_helper has the reason).
   def in_child_ractor(args, body)
-    script = +"require 'asciidoctor'\nrequire 'metanorma-plugin-asciichem'\n"
+    script = +"class << Ractor; def main?; Ractor.current == Ractor.main; end; end unless Ractor.respond_to?(:main?)\n"
+    script << "require 'asciidoctor'\nrequire 'metanorma-plugin-asciichem'\n"
     script << warm_up_script
     script << "ractor = Ractor.new(#{args.inspect}) { |*a| #{body} }\n"
     script << "print(RUBY_VERSION.start_with?('3.') ? ractor.take : ractor.value)\n"
