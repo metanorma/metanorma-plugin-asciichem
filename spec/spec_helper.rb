@@ -1,5 +1,14 @@
 # frozen_string_literal: true
 
+# metanorma 3.6.15 calls Ractor.main? — a Ruby 3.4+ predicate — when
+# `metanorma/standoc` loads (metanorma/metanorma#2032; fixed on main,
+# awaiting the 3.6.16 release). This suite runs on Ruby 3.3, where the
+# stdlib has no such method, so it supplies the predicate there. Drop
+# this once the metanorma floor is >= 3.6.16.
+unless Ractor.respond_to?(:main?)
+  Ractor.define_singleton_method(:main?) { Ractor.current == Ractor.main }
+end
+
 require 'asciidoctor'
 require 'metanorma-plugin-asciichem'
 require 'rspec'
