@@ -6,14 +6,23 @@ on:
     branches: [main]
 
 jobs:
+  # ruby-head is the canary leg (#33): informational (continue-on-error).
   test:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.3", "3.4", "4.0", "4.1"]
+        ruby: ["3.3", "3.4", "4.0", "4.1", "ruby-head"]
     steps:
       - uses: actions/checkout@v7
+      - name: Source builds on ruby-head
+        if: matrix.ruby == 'ruby-head'
+        # No precompiled extension loads on the dev build (parsanol's
+        # platform gem is built for the released ABI); without this the
+        # gem falls into parsanol's FFI tier, which lacks
+        # Native._register_grammar (parsanol-ruby#775).
+        run: echo "BUNDLE_FORCE_RUBY_PLATFORM=true" >> "$GITHUB_ENV"
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
