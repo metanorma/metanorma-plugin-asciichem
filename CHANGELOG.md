@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.14] - 2026-12-29
+
+### Added
+- A `ruby-head` canary CI leg (informational, `continue-on-error`); the
+  leg source-builds the native gems for the running Ruby (parsanol's
+  prebuilt extension does not load on the dev build — parsanol-ruby#775).
+
+### Changed
+- Dependency floors raised to the latest releases: asciichem
+  `>= 1.2.20.20`, moxml `~> 0.6.84`; dev: metanorma `~> 3.6`, rake
+  `~> 13.4`, rubocop `~> 1.93`.
+
 ## [0.1.13] - 2026-12-26
 
 ### Changed
