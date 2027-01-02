@@ -34,5 +34,5 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'asciichem', '~> 1.2', '>= 1.2.20.20'
-  spec.add_dependency 'moxml', '~> 0.6.84'
+  spec.add_dependency 'moxml', '>= 0.6.84', '< 0.8'
 end
