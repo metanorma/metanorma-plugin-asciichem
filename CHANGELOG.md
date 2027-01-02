@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.15] - 2027-01-03
+
+### Changed
+- moxml runtime requirement widened from `~> 0.6.84` to
+  `>= 0.6.84, < 0.8`, allowing moxml 0.7.x (and lutaml 0.12.90) now
+  while remaining resolvable with metanorma 3.6.30 on moxml 0.6.x.
+- CI and release jobs default to Ruby 4.1; the matrix still tests
+  3.3, 3.4, 4.0, 4.1 and ruby-head.
+
 ## [0.1.14] - 2026-12-29
 
 ### Added
